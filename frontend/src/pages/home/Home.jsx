@@ -1,6 +1,6 @@
 import "./Home.css";
 import React from "react";
-import { Typography, Button, Stack } from "@mui/material";
+import { Typography, Button, Stack, CircularProgress, Box } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import Card from "@mui/material/Card";
 import CardMedia from "@mui/material/CardMedia";
@@ -12,6 +12,20 @@ import { useGetproductByNameQuery } from '../../Redux/productApi'
 const Home = () => {
     const { data, error, isLoading } = useGetproductByNameQuery()
   const theme = useTheme();
+  if(isLoading){
+    return(
+        <Box sx={{ display: 'flex' }}>
+      <CircularProgress />
+    </Box>
+    )
+  }
+  if(error){
+    return(
+      <Box>
+        <Typography variant="body1" color="initial">Error</Typography>
+      </Box>
+    )
+  }
  if (data){
   return (
     <Stack
