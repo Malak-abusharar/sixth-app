@@ -21,6 +21,7 @@ import {
 } from "@mui/icons-material";
 
 import { useLocation, useNavigate } from "react-router-dom";
+import { useSelector} from 'react-redux'
 
 const StyledBadge = styled(Badge)(({ theme }) => ({
   "& .MuiBadge-badge": {
@@ -39,6 +40,8 @@ const Drawerr = ({
   hideDrawer,
 }) => {
   const currentLocation = useLocation();
+    // @ts-ignore
+    const {selectedProducts} = useSelector((state) => state.cartt)
 
   const navigate = useNavigate();
   const theme = useTheme();
@@ -48,7 +51,7 @@ const Drawerr = ({
     {
       text: "Cart",
       icon: (
-        <StyledBadge badgeContent={3} color="secondary">
+        <StyledBadge badgeContent={selectedProducts.length} color="secondary">
           <ShoppingCart />
         </StyledBadge>
       ),
