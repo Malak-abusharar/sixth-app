@@ -1,7 +1,7 @@
 import "./Home.css";
 import React from "react";
-import { Typography, Button, Stack, CircularProgress, Box } from "@mui/material";
-import { useTheme } from "@mui/material/styles";
+import { Typography, Button, Stack, CircularProgress, Box, IconButton, Badge } from "@mui/material";
+import { styled, useTheme } from "@mui/material/styles";
 import Card from "@mui/material/Card";
 import CardMedia from "@mui/material/CardMedia";
 import CardContent from "@mui/material/CardContent";
@@ -9,7 +9,13 @@ import CardActions from "@mui/material/CardActions";
 import { useGetproductByNameQuery } from '../../Redux/productApi'
 import { useDispatch } from 'react-redux'
 import { addProduct } from "../../Redux/cartSlice";
+import { Add, Remove } from "@mui/icons-material";
+import { decreaseQuantity, increaseQuantity } from "../../Redux/cartSlice";
 
+const StyledBadge = styled(Badge)(({ theme }) => ({
+  "& .MuiBadge-badge": {
+  },
+}));
 const Home = () => {
     const dispatch = useDispatch()
     const { data, error, isLoading } = useGetproductByNameQuery()
@@ -52,7 +58,20 @@ const Home = () => {
               sx={{ justifyContent: "space-between" }}
               disableSpacing
             >
-              <Button
+              {false? (<div dir="rtl" style={{ display: "flex", alignItems: "center" }}>
+          <IconButton color="primary" sx={{ ml: "10px" }} 
+          onClick={() => {dispatch(increaseQuantity(item))}}>
+            <Add fontSize="small"/>
+          </IconButton>
+
+          <StyledBadge badgeContent={1} color="primary" />
+
+          <IconButton color="primary" sx={{mr: "10px" }} 
+          onClick={() => {dispatch(decreaseQuantity(item))}}>
+            <Remove fontSize="small"/>
+          </IconButton>
+        </div>
+) : (    <Button
                 sx={{ textTransform: "capitalize", p: 1, lineHeight: 1.1 }}
                 variant="contained"
                 color="primary"
@@ -62,8 +81,9 @@ const Home = () => {
                 }
               >
                 Add to cart
-              </Button>
-
+              </Button>)}
+          
+                
               <Typography
                 mr={1}
                 variant="body1"
