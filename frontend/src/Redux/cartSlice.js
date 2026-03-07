@@ -1,8 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  selectedProducts: [
-  ],
+  selectedProducts: [],
+    selectedProductsID: [],
 };
 
 export const counterSlice = createSlice({
@@ -13,6 +13,7 @@ export const counterSlice = createSlice({
       // state.value += action.payload;
       const productandQuantity = {...action.payload, "quantity": 1}
       state.selectedProducts.push(productandQuantity)
+      state.selectedProductsID.push(action.payload.id)
       console.log("done")
     },
     increaseQuantity: (state, action) => {
