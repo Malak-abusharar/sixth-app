@@ -11,6 +11,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { addProduct } from "../../Redux/cartSlice";
 import { Add, Remove } from "@mui/icons-material";
 import { decreaseQuantity, increaseQuantity } from "../../Redux/cartSlice";
+import { useNavigate } from "react-router-dom";
 
 const StyledBadge = styled(Badge)(({ theme }) => ({
   "& .MuiBadge-badge": {
@@ -19,9 +20,10 @@ const StyledBadge = styled(Badge)(({ theme }) => ({
 const Home = () => {
       // @ts-ignore
       const {selectedProducts, selectedProductsID} = useSelector((state) => state.cartt)
-  
+  const navigate = useNavigate();
     const dispatch = useDispatch()
     const { data, error, isLoading } = useGetproductByNameQuery()
+    console.log(data)
   const theme = useTheme();
   const productQuantity = (itemAPI) => {
     const myProduct = selectedProducts.find((itemUser) => {
@@ -59,6 +61,10 @@ const Home = () => {
               height="277"
               image={item.imageLink}
               alt="Paella dish"
+              onClick={() => {
+                navigate(`Product-Details/${item.id}`)
+              }
+              }
             />
             <CardContent>
               <Typography variant="body2" color="text.secondary">
