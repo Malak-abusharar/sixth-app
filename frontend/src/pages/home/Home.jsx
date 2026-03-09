@@ -23,6 +23,14 @@ const Home = () => {
     const dispatch = useDispatch()
     const { data, error, isLoading } = useGetproductByNameQuery()
   const theme = useTheme();
+  const productQuantity = (itemAPI) => {
+    const myProduct = selectedProducts.find((itemUser) => {
+      return itemUser.id === itemAPI.id
+    }
+    )
+    return myProduct.quantity 
+  }
+  
   if(isLoading){
     return(
         <Box sx={{ display: 'flex' }}>
@@ -67,7 +75,7 @@ const Home = () => {
             <Add fontSize="small"/>
           </IconButton>
 
-          <StyledBadge badgeContent={selectedProducts[index].quantity} color="primary" />
+          <StyledBadge badgeContent={productQuantity(item)} color="primary" />
 
           <IconButton color="primary" sx={{mr: "10px" }} 
           onClick={() => {dispatch(decreaseQuantity(item))}}>
