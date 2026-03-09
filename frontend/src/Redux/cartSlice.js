@@ -29,6 +29,12 @@ export const counterSlice = createSlice({
       }
       )
       increaseProduct.quantity += 1;
+        localStorage.setItem("selsectProducts",
+        JSON.stringify(state.selectedProducts)
+      )
+      localStorage.setItem("selsectProductsID",
+        JSON.stringify(state.selectedProductsID)
+      )
       console.log("done")
     },
       decreaseQuantity: (state, action) => {
@@ -38,6 +44,7 @@ export const counterSlice = createSlice({
       }
       )
       increaseProduct.quantity -= 1;
+      
       if (increaseProduct.quantity === 0){
         const newArr = state.selectedProducts.filter((item) => {
           return item.id !== action.payload.id
@@ -50,6 +57,12 @@ export const counterSlice = createSlice({
         state.selectedProducts = newArr ;
         state.selectedProductsID = newArr2 ;
       }
+        localStorage.setItem("selsectProducts",
+        JSON.stringify(state.selectedProducts)
+      )
+      localStorage.setItem("selsectProductsID",
+        JSON.stringify(state.selectedProductsID)
+      )
       console.log("done")
     },
       deleteProdeuct: (state, action) => {
@@ -64,6 +77,12 @@ export const counterSlice = createSlice({
         )
         state.selectedProducts = newArr ;
           state.selectedProductsID = newArr2 ;
+            localStorage.setItem("selsectProducts",
+        JSON.stringify(state.selectedProducts)
+      )
+      localStorage.setItem("selsectProductsID",
+        JSON.stringify(state.selectedProductsID)
+      )
       console.log("done")
     },
   },
