@@ -25,11 +25,12 @@ const Cart = () => {
     // @ts-ignore
     const {selectedProducts} = useSelector((state) => state.cartt)
         const dispatch = useDispatch()
-    
+    let totalPrice = 0 
   return (
     <Box>
 
     {selectedProducts.map((item) => {
+      totalPrice += Number(item.price) * Number(item.quantity)
       return(
           <Paper key={item.id} dir="rtl" className="item-container">
         <div className="img-title-parent">
@@ -54,7 +55,7 @@ const Cart = () => {
           </IconButton>
         </div>
 
-        <div className="price">${item.price}</div>
+        <div className="price">${Number(item.price) * Number(item.quantity)}</div>
 
         <Button
           sx={{ display: { xs: "none", md: "inline-flex" } }}
@@ -94,7 +95,7 @@ const Cart = () => {
           direction={"row"}
         >
           <Typography variant="body1">Subtotal</Typography>
-          <Typography variant="body1">$100</Typography>
+          <Typography variant="body1">${totalPrice}</Typography>
         </Stack>
 
         <Divider />
