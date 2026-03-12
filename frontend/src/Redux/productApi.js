@@ -5,7 +5,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 //Get All Products
 export const productApi = createApi({
   reducerPath: 'productApi',
-  baseQuery: fetchBaseQuery({ baseUrl: 'http://localhost:5000/' }),
+  baseQuery: fetchBaseQuery({ baseUrl: 'https://sixth-app.onrender.com/' }),
   endpoints: (builder) => ({
     getproductByName: builder.query({
       query: (name) => `products`,
@@ -15,7 +15,7 @@ export const productApi = createApi({
 //Get Only One Product
 export const oneproductApi = createApi({
   reducerPath: 'oneproductApi',
-  baseQuery: fetchBaseQuery({ baseUrl: 'http://localhost:5000/' }),
+  baseQuery: fetchBaseQuery({ baseUrl: 'https://sixth-app.onrender.com/' }),
   endpoints: (build) => ({
     getOneProductName: build.query({
       query: (name) => `products/${name}`,
