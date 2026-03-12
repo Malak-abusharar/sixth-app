@@ -65,7 +65,6 @@ const StyledBadge = styled(Badge)(({ theme }) => ({
               <h2>{data.productName}</h2>
               <span>${data.price}</span>
             </div>
-            {/* <Colors colors={data.colors} /> */}
 
             <p>{data.description}</p>
             <DetailsThumb

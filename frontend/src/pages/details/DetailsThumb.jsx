@@ -1,4 +1,3 @@
-import React, { Component } from 'react'
 const DetailsThumb = ({ myRef, images, tab }) => { 
         return (
             <div className="thumb" ref={myRef}>
